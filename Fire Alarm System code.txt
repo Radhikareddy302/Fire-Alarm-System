@@ -1,0 +1,58 @@
+// Fire Alarm System using Arduino
+// Components:
+// MQ Gas Sensor -> A0
+// LM35 Temperature Sensor -> A1
+// LED -> Pin 13
+// Buzzer/Piezo -> Pin 7
+
+float temp;
+float vout;
+float vout1;
+
+int LED = 13;
+int gasSensor;
+int piezo = 7;
+
+void setup()
+{
+  pinMode(A0, INPUT);      // Gas sensor
+  pinMode(A1, INPUT);      // Temperature sensor
+  pinMode(LED, OUTPUT);    // LED output
+  pinMode(piezo, OUTPUT);  // Buzzer output
+
+  Serial.begin(9600);
+}
+
+void loop()
+{
+  // Read temperature sensor
+  vout = analogRead(A1);
+
+  // Convert analog value to millivolts
+  vout1 = (vout / 1023.0) * 5000;
+
+  // Convert to temperature in Celsius
+  temp = (vout1 - 500) / 10;
+
+  // Read gas sensor value
+  gasSensor = analogRead(A0);
+
+  // Fire detection using temperature
+  if (temp >= 80)
+  {
+    digitalWrite(LED, HIGH);
+  }
+  else
+  {
+    digitalWrite(LED, LOW);
+  }
+
+  // Gas/smoke detection
+  if (gasSensor >= 100)
+  {
+    digitalWrite(piezo, HIGH);
+  }
+  else
+  {
+    digitalWrite(piezo, LOW);
+  }
